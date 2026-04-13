@@ -3,7 +3,436 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Pulse Diary</title>
+
+    <!-- Developer note:
+  Base HTML structure for the emotion diary prototype.
+  Added daily/weekly layout, sidebar calendar, popup input form, heartbeat display area, and theme toggle so the core concept is already visible before JS styling kicks in.
+  -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="reset.css" />
+    <link rel="stylesheet" href="style.css" />
   </head>
-  <body></body>
+  <body class="theme-dark">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="sidebar-top">
+          <h1 class="project-title">Pulse Diary</h1>
+          <p class="project-subtitle">A visual diary of how you feel.</p>
+        </div>
+
+        <section class="calendar-panel">
+          <div class="section-heading-wrap">
+            <h2 class="section-heading">Calendar</h2>
+          </div>
+
+          <div class="calendar-card">
+            <div class="calendar-header">
+              <button
+                class="calendar-nav"
+                type="button"
+                aria-label="Previous month"
+              >
+                ‹
+              </button>
+              <p class="calendar-month">April 2026</p>
+              <button
+                class="calendar-nav"
+                type="button"
+                aria-label="Next month"
+              >
+                ›
+              </button>
+            </div>
+
+            <div class="calendar-days-label">
+              <span>Mon</span>
+              <span>Tue</span>
+              <span>Wed</span>
+              <span>Thu</span>
+              <span>Fri</span>
+              <span>Sat</span>
+              <span>Sun</span>
+            </div>
+
+            <div class="calendar-grid">
+              <button class="calendar-day is-muted" type="button">30</button>
+              <button class="calendar-day is-muted" type="button">31</button>
+              <button class="calendar-day" type="button">1</button>
+              <button class="calendar-day" type="button">2</button>
+              <button class="calendar-day" type="button">3</button>
+              <button class="calendar-day" type="button">4</button>
+              <button class="calendar-day" type="button">5</button>
+
+              <button class="calendar-day" type="button">6</button>
+              <button class="calendar-day" type="button">7</button>
+              <button class="calendar-day" type="button">8</button>
+              <button class="calendar-day" type="button">9</button>
+              <button class="calendar-day" type="button">10</button>
+              <button class="calendar-day" type="button">11</button>
+              <button class="calendar-day is-selected" type="button">12</button>
+
+              <button class="calendar-day" type="button">13</button>
+              <button class="calendar-day" type="button">14</button>
+              <button class="calendar-day" type="button">15</button>
+              <button class="calendar-day" type="button">16</button>
+              <button class="calendar-day" type="button">17</button>
+              <button class="calendar-day" type="button">18</button>
+              <button class="calendar-day" type="button">19</button>
+
+              <button class="calendar-day" type="button">20</button>
+              <button class="calendar-day" type="button">21</button>
+              <button class="calendar-day" type="button">22</button>
+              <button class="calendar-day" type="button">23</button>
+              <button class="calendar-day" type="button">24</button>
+              <button class="calendar-day" type="button">25</button>
+              <button class="calendar-day" type="button">26</button>
+
+              <button class="calendar-day" type="button">27</button>
+              <button class="calendar-day" type="button">28</button>
+              <button class="calendar-day" type="button">29</button>
+              <button class="calendar-day" type="button">30</button>
+              <button class="calendar-day is-muted" type="button">1</button>
+              <button class="calendar-day is-muted" type="button">2</button>
+              <button class="calendar-day is-muted" type="button">3</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="selected-day-panel">
+          <h2 class="section-heading">Selected Day</h2>
+          <div class="selected-day-card">
+            <p class="selected-date-label">Current entry</p>
+            <p class="selected-date-value">12 April 2026</p>
+            <p class="selected-date-note">Daily emotional pulse view</p>
+          </div>
+        </section>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="view-switch" role="tablist" aria-label="View switch">
+            <button class="view-btn is-active" type="button" data-view="daily">
+              Daily
+            </button>
+            <button class="view-btn" type="button" data-view="weekly">
+              Weekly
+            </button>
+          </div>
+
+          <div class="topbar-actions">
+            <button
+              class="theme-toggle"
+              type="button"
+              aria-label="Toggle theme"
+            >
+              Theme
+            </button>
+            <button class="open-entry-btn" type="button">Add entry</button>
+          </div>
+        </header>
+
+        <section class="screen-panel daily-view is-active-view" id="dailyView">
+          <div class="screen-header">
+            <div>
+              <p class="eyebrow">Today’s pulse</p>
+              <h2 class="screen-title">How are you feeling today?</h2>
+            </div>
+            <button class="legend-trigger" type="button">Colour meaning</button>
+          </div>
+
+          <div class="monitor-card">
+            <div class="monitor-grid" aria-hidden="true"></div>
+            <div class="monitor-glow" aria-hidden="true"></div>
+
+            <div class="heartbeat-stage">
+              <svg
+                class="heartbeat-svg"
+                viewBox="0 0 1200 400"
+                preserveAspectRatio="none"
+                aria-label="Emotion heartbeat visual"
+              >
+                <path
+                  class="heartbeat-line"
+                  d="M0,200 
+                   L120,200 
+                   L170,200 
+                   L210,198 
+                   L250,202 
+                   L290,200 
+                   L330,200
+                   L380,195
+                   L430,205
+                   L480,200
+                   L530,200
+                   L580,170
+                   L620,240
+                   L670,130
+                   L720,280
+                   L780,200
+                   L860,200
+                   L920,190
+                   L980,210
+                   L1040,200
+                   L1120,200
+                   L1200,200"
+                />
+              </svg>
+            </div>
+
+            <div class="monitor-overlay">
+              <p class="monitor-status">Awaiting today's emotional input</p>
+              <p class="monitor-subtext">
+                Your pulse line will react to emotion, energy, and intensity.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen-panel weekly-view" id="weeklyView">
+          <div class="screen-header">
+            <div>
+              <p class="eyebrow">Weekly overview</p>
+              <h2 class="screen-title">Your emotional rhythm this week</h2>
+            </div>
+          </div>
+
+          <div class="weekly-card">
+            <div class="weekly-preview-grid">
+              <article class="mini-day-card">
+                <p class="mini-day-label">Mon</p>
+                <div class="mini-line calm-line"></div>
+              </article>
+              <article class="mini-day-card">
+                <p class="mini-day-label">Tue</p>
+                <div class="mini-line sad-line"></div>
+              </article>
+              <article class="mini-day-card">
+                <p class="mini-day-label">Wed</p>
+                <div class="mini-line angry-line"></div>
+              </article>
+              <article class="mini-day-card">
+                <p class="mini-day-label">Thu</p>
+                <div class="mini-line mixed-line"></div>
+              </article>
+              <article class="mini-day-card">
+                <p class="mini-day-label">Fri</p>
+                <div class="mini-line happy-line"></div>
+              </article>
+              <article class="mini-day-card">
+                <p class="mini-day-label">Sat</p>
+                <div class="mini-line calm-line"></div>
+              </article>
+              <article class="mini-day-card">
+                <p class="mini-day-label">Sun</p>
+                <div class="mini-line mixed-line"></div>
+              </article>
+            </div>
+
+            <div class="weekly-note">
+              <p>
+                This weekly view is a prototype preview. Later it can show saved
+                daily patterns, emotional shifts, and a broader colour timeline.
+              </p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <section
+      class="entry-modal is-visible"
+      id="entryModal"
+      aria-label="Emotion input panel"
+    >
+      <div class="entry-panel">
+        <div class="entry-panel-top">
+          <div>
+            <p class="eyebrow">Daily entry</p>
+            <h2 class="entry-title">Tell us how you feel today</h2>
+          </div>
+          <button
+            class="close-modal-btn"
+            type="button"
+            aria-label="Close input panel"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="entry-body">
+          <div class="emotion-group">
+            <label class="input-label">Main emotion</label>
+            <div class="emotion-options">
+              <button
+                class="emotion-chip is-selected"
+                type="button"
+                data-emotion="calm"
+              >
+                Calm
+              </button>
+              <button class="emotion-chip" type="button" data-emotion="happy">
+                Happy
+              </button>
+              <button class="emotion-chip" type="button" data-emotion="sad">
+                Sad
+              </button>
+              <button class="emotion-chip" type="button" data-emotion="angry">
+                Angry
+              </button>
+              <button class="emotion-chip" type="button" data-emotion="anxious">
+                Anxious
+              </button>
+              <button class="emotion-chip" type="button" data-emotion="mixed">
+                Mixed
+              </button>
+            </div>
+          </div>
+
+          <div class="legend-box">
+            <p class="legend-title">Colour guide</p>
+            <div class="legend-items">
+              <span class="legend-item"
+                ><i class="legend-swatch red-swatch"></i> Angry</span
+              >
+              <span class="legend-item"
+                ><i class="legend-swatch orange-swatch"></i> Frustrated</span
+              >
+              <span class="legend-item"
+                ><i class="legend-swatch yellow-swatch"></i> Anxious</span
+              >
+              <span class="legend-item"
+                ><i class="legend-swatch green-swatch"></i> Happy</span
+              >
+              <span class="legend-item"
+                ><i class="legend-swatch blue-swatch"></i> Sad</span
+              >
+              <span class="legend-item"
+                ><i class="legend-swatch gradient-swatch"></i> Mixed</span
+              >
+            </div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-row">
+              <div class="slider-label-wrap">
+                <label class="input-label" for="intensityRange"
+                  >Intensity</label
+                >
+                <button
+                  class="help-btn"
+                  type="button"
+                  data-help="How strong the feeling is today."
+                >
+                  ?
+                </button>
+              </div>
+              <input
+                id="intensityRange"
+                type="range"
+                min="1"
+                max="10"
+                value="5"
+              />
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-label-wrap">
+                <label class="input-label" for="energyRange">Energy</label>
+                <button
+                  class="help-btn"
+                  type="button"
+                  data-help="How drained or energised you feel."
+                >
+                  ?
+                </button>
+              </div>
+              <input id="energyRange" type="range" min="1" max="10" value="5" />
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-label-wrap">
+                <label class="input-label" for="stabilityRange"
+                  >Stability</label
+                >
+                <button
+                  class="help-btn"
+                  type="button"
+                  data-help="How calm or chaotic your emotions feel."
+                >
+                  ?
+                </button>
+              </div>
+              <input
+                id="stabilityRange"
+                type="range"
+                min="1"
+                max="10"
+                value="5"
+              />
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-label-wrap">
+                <label class="input-label" for="clarityRange">Clarity</label>
+                <button
+                  class="help-btn"
+                  type="button"
+                  data-help="How clear or confused your feelings feel today."
+                >
+                  ?
+                </button>
+              </div>
+              <input
+                id="clarityRange"
+                type="range"
+                min="1"
+                max="10"
+                value="5"
+              />
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-label-wrap">
+                <label class="input-label" for="socialRange"
+                  >Social Feeling</label
+                >
+                <button
+                  class="help-btn"
+                  type="button"
+                  data-help="How withdrawn or open you feel toward others."
+                >
+                  ?
+                </button>
+              </div>
+              <input id="socialRange" type="range" min="1" max="10" value="5" />
+            </div>
+          </div>
+
+          <div class="note-group">
+            <label class="input-label" for="emotionNote">Short note</label>
+            <textarea
+              id="emotionNote"
+              rows="5"
+              placeholder="Write a short note about how you feel today..."
+            ></textarea>
+          </div>
+
+          <div class="entry-actions">
+            <button class="secondary-btn" type="button">Cancel</button>
+            <button class="primary-btn" type="button">Generate pulse</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script src="main.js"></script>
+  </body>
 </html>
